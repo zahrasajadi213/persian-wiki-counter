@@ -1,0 +1,14 @@
+# Large downloaded Wikipedia dump and partial downloads
+/data/
+
+# Build output
+/out/
+/target/
+
+# IntelliJ IDEA local project settings
+/.idea/
+*.iml
+
+# Operating system files
+Thumbs.db
+.DS_Store
