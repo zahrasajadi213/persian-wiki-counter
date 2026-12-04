@@ -21,7 +21,7 @@ final class DumpAnalyzer {
         factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
         factory.setProperty("javax.xml.stream.isSupportingExternalEntities", false);
         long articles = 0;
-        long words = 0;
+        WordCounter wordCounter = new WordCounter();
         long pagesSeen = 0;
 
         try (InputStream file = new BufferedInputStream(Files.newInputStream(dumpPath));
@@ -55,7 +55,7 @@ final class DumpAnalyzer {
                         } else if ("slot".equals(element) && articlePage) {
                             mainSlot = "main".equals(reader.getAttributeValue(null, "role"));
                         } else if ("text".equals(element) && articlePage && (!hasSlots || mainSlot)) {
-                            words += countWords(reader.getElementText());
+                            wordCounter.count(reader.getElementText());
                         }
                     } else if (event == XMLStreamConstants.END_ELEMENT) {
                         String element = reader.getLocalName();
@@ -70,13 +70,24 @@ final class DumpAnalyzer {
                 reader.close();
             }
         }
-        return new AnalysisResult(articles, words);
+        return new AnalysisResult(articles, wordCounter.totalWords, wordCounter.fiveLetterWords);
     }
 
-    private static long countWords(String text) {
-        Matcher matcher = WORD.matcher(text);
-        long count = 0;
-        while (matcher.find()) count++;
-        return count;
+    private static boolean isFiveLetterWord(String word) {
+        return word.codePointCount(0, word.length()) == 5
+                && word.codePoints().allMatch(Character::isLetter);
+    }
+
+    private static final class WordCounter {
+        private long totalWords;
+        private int fiveLetterWords;
+
+        private void count(String text) {
+            Matcher matcher = WORD.matcher(text);
+            while (matcher.find()) {
+                totalWords++;
+                if (isFiveLetterWord(matcher.group())) fiveLetterWords++;
+            }
+        }
     }
 }

@@ -15,5 +15,6 @@ public final class PersianWikiCounter {
         System.out.println("Dump: " + dumpPath.toAbsolutePath());
         System.out.printf("Articles (namespace 0): %,d%n", result.articleCount());
         System.out.printf("Words in article wikitext: %,d%n", result.wordCount());
+        System.out.printf("Five-letter words: %,d%n", result.fiveLetterWordCount());
     }
 }

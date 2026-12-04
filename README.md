@@ -22,5 +22,6 @@ An existing non-empty file at the destination is reused. Delete it to download a
 
 - Articles: pages in namespace 0, including redirects.
 - Words: contiguous Unicode letters or digits in article wikitext. This includes wiki markup and template text contained in each article.
+- Five-letter words: word tokens containing exactly five Unicode letters; tokens containing digits are excluded.
 
 Apache Commons Compress is the only runtime library; Maven resolves it automatically.
